@@ -25,8 +25,8 @@ h1 {
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    width: 400px;
-    height: 700px;
+    width: 600px;
+    height: 900px;
 }
 
 #answer {
@@ -63,7 +63,7 @@ button:hover {
     border: 1px solid #ddd;
     padding: 20px;
     border-radius: 10px;
-    min-height: 400px;
+    min-height: 300px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -100,4 +100,38 @@ select {
     margin-bottom: 10px;
     border-radius: 6px;
     border: 1px solid #ccc;
+}
+
+.correct {
+    background: #28a745;
+}
+.correct:hover {
+    background: #1e7e34;
+}
+
+.incorrect {
+    background: #dc3545;
+}
+.incorrect:hover {
+    background: #a71d2a;
+}
+.stats {
+    font-size: 18px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.reset {
+    background: #6c757d;
+    margin-top: 10px;
+}
+.reset:hover {
+    background: #545b62;
+}
+.class-management {
+    margin-top: 15px;
+}
+
+.class-management select {
+    margin-bottom: 10px;
 }

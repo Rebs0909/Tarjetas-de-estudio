@@ -28,6 +28,15 @@
             <input type="text" id="newClassInput" placeholder="Crear nueva clase (opcional)" />
 
             <button id="addCard">Agregar tarjeta</button>
+            
+            <div class="class-management">
+            <label>Eliminar clase:</label>
+            <select id="deleteClassSelect">
+                <option value="">-- Seleccionar clase --</option>
+            </select>
+            <button id="deleteClassBtn" class="delete">Eliminar clase</button>
+            </div>
+
         </div>
 
         <!-- Vista de estudio -->
@@ -40,12 +49,26 @@
                 <option value="all">Todas las clases</option>
             </select>
 
+        
+            
             <div id="card" class="card">No hay tarjetas creadas</div>
+
+            <div id="stats" class="stats">
+                Correctas: <span id="statsCorrect">0</span> |
+                Incorrectas: <span id="statsIncorrect">0</span>
+            </div>
+
+            
+
+<button id="resetStatsBtn" class="reset">Reiniciar estadísticas</button>
 
             <div class="controls">
                 <button id="prevBtn">Anterior</button>
                 <button id="flipBtn">Voltear</button>
                 <button id="nextBtn">Siguiente</button>
+
+                <button id="correctBtn" class="correct">Correcta</button>
+                <button id="incorrectBtn" class="incorrect">Incorrecta</button>
             </div>
 
             <button id="deleteBtn" class="delete">Eliminar tarjeta</button>

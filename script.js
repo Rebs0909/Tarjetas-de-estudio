@@ -19,6 +19,14 @@ const classSelect = document.getElementById("classSelect");
 const newClassInput = document.getElementById("newClassInput");
 const filterClass = document.getElementById("filterClass");
 
+const correctBtn = document.getElementById("correctBtn");
+const incorrectBtn = document.getElementById("incorrectBtn");
+
+const resetStatsBtn = document.getElementById("resetStatsBtn");
+
+const deleteClassSelect = document.getElementById("deleteClassSelect");
+const deleteClassBtn = document.getElementById("deleteClassBtn");
+
 // --- Guardar datos ---
 function saveFlashcards() {
     localStorage.setItem("flashcards", JSON.stringify(flashcards));
@@ -44,6 +52,15 @@ function updateClassOptions() {
         opt2.textContent = cl;
         filterClass.appendChild(opt2);
     });
+
+    // --- llenar select de borrar clases ---
+    deleteClassSelect.innerHTML = '<option value="">-- Seleccionar clase --</option>';
+    classes.forEach(cl => {
+        const opt = document.createElement("option");
+        opt.value = cl;
+        opt.textContent = cl;
+        deleteClassSelect.appendChild(opt);
+    });
 }
 
 // --- Filtrar tarjetas por clase ---
@@ -67,11 +84,13 @@ filterClass.addEventListener("change", applyFilter);
 function showCard() {
     if (filteredCards.length === 0) {
         cardView.textContent = "No hay tarjetas en esta clase";
+        updateStats();
         return;
     }
 
     const card = filteredCards[currentIndex];
     cardView.textContent = showingAnswer ? card.answer : card.question;
+    updateStats();
 }
 
 // --- Crear nueva tarjeta ---
@@ -102,7 +121,14 @@ addBtn.addEventListener("click", () => {
         return;
     }
 
-    flashcards.push({ question, answer, class: finalClass });
+    flashcards.push({
+        question,
+        answer,
+        class: finalClass,
+        correct: 0,
+        incorrect: 0
+    });
+
     saveFlashcards();
 
     questionInput.value = "";
@@ -112,6 +138,19 @@ addBtn.addEventListener("click", () => {
     applyFilter();
     alert("Tarjeta agregada!");
 });
+
+// --- Actualizar estadísticas ---
+function updateStats() {
+    if (filteredCards.length === 0) {
+        document.getElementById("statsCorrect").textContent = 0;
+        document.getElementById("statsIncorrect").textContent = 0;
+        return;
+    }
+
+    const card = filteredCards[currentIndex];
+    document.getElementById("statsCorrect").textContent = card.correct;
+    document.getElementById("statsIncorrect").textContent = card.incorrect;
+}
 
 // --- Navegación ---
 prevBtn.addEventListener("click", () => {
@@ -147,6 +186,75 @@ deleteBtn.addEventListener("click", () => {
     saveFlashcards();
     applyFilter();
 });
+
+// --- Marcar Correcta ---
+function markCorrect() {
+    if (filteredCards.length === 0) return;
+
+    const card = filteredCards[currentIndex];
+    card.correct++;
+
+    saveFlashcards();
+    applyFilter();
+}
+
+// --- Marcar Incorrecta ---
+function markIncorrect() {
+    if (filteredCards.length === 0) return;
+
+    const card = filteredCards[currentIndex];
+    card.incorrect++;
+
+    saveFlashcards();
+    applyFilter();
+}
+
+correctBtn.addEventListener("click", markCorrect);
+incorrectBtn.addEventListener("click", markIncorrect);
+
+// --- Reiniciar estadísticas ---
+function resetStats() {
+    if (filteredCards.length === 0) return;
+
+    const card = filteredCards[currentIndex];
+    card.correct = 0;
+    card.incorrect = 0;
+
+    saveFlashcards();
+    applyFilter();
+}
+
+resetStatsBtn.addEventListener("click", resetStats);
+
+// --- Eliminar clase completa ---
+function deleteClass() {
+    const classToDelete = deleteClassSelect.value;
+
+    if (classToDelete === "") {
+        alert("Selecciona una clase para eliminar.");
+        return;
+    }
+
+    const confirmDelete = confirm(
+        `¿Seguro que deseas eliminar la clase "${classToDelete}" y todas sus tarjetas asociadas?`
+    );
+    if (!confirmDelete) return;
+
+    // eliminar la clase del listado
+    classes = classes.filter(cl => cl !== classToDelete);
+    saveClasses();
+
+    // eliminar tarjetas asociadas
+    flashcards = flashcards.filter(c => c.class !== classToDelete);
+    saveFlashcards();
+
+    updateClassOptions();
+    applyFilter();
+
+    alert(`Clase "${classToDelete}" eliminada.`);
+}
+
+deleteClassBtn.addEventListener("click", deleteClass);
 
 // --- Inicializar ---
 updateClassOptions();
