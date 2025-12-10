@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flashcards App</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <h1>Mis Flashcards</h1>
+
+    <div class="container">
+
+        <!-- Formulario para crear tarjetas -->
+        <div class="form">
+            <h2>Crear nueva tarjeta</h2>
+
+            <input type="text" id="question" placeholder="Pregunta" />
+            <textarea id="answer" placeholder="Respuesta"></textarea>
+
+            <!-- Selector de clases -->
+            <label>Clase:</label>
+            <select id="classSelect">
+                <option value="">-- Seleccionar clase --</option>
+            </select>
+
+            <input type="text" id="newClassInput" placeholder="Crear nueva clase (opcional)" />
+
+            <button id="addCard">Agregar tarjeta</button>
+        </div>
+
+        <!-- Vista de estudio -->
+        <div class="flashcard-view">
+            <h2>Estudiar tarjetas</h2>
+
+            <!-- Filtro por clases -->
+            <label>Filtrar por clase:</label>
+            <select id="filterClass">
+                <option value="all">Todas las clases</option>
+            </select>
+
+            <div id="card" class="card">No hay tarjetas creadas</div>
+
+            <div class="controls">
+                <button id="prevBtn">Anterior</button>
+                <button id="flipBtn">Voltear</button>
+                <button id="nextBtn">Siguiente</button>
+            </div>
+
+            <button id="deleteBtn" class="delete">Eliminar tarjeta</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
